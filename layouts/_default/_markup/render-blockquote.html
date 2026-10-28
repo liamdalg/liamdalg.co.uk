@@ -1,0 +1,9 @@
+{{ if eq .Type "alert" }}
+<aside class="callout callout-{{ .AlertType }}" role="note">
+  {{ .Text }}
+</aside>
+{{ else }}
+<blockquote>
+  {{ .Text }}
+</blockquote>
+{{ end }}
