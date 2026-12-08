@@ -15,6 +15,11 @@
     --code-bg: #faf8f2;
     --border: #d7d3c5;
     --tag-bg: #e8e5da;
+    --note: #1e66f5;
+    --tip: #40a02b;
+    --important: #8839ef;
+    --warning: #df8e1d;
+    --caution: #d20f39;
 }
 
 /* Catppuccin Mocha (dark) */
@@ -26,6 +31,11 @@ html.dark {
     --code-bg: #1e1e2e;
     --border: #313244;
     --tag-bg: #313244;
+    --note: #89b4fa;
+    --tip: #a6e3a1;
+    --important: #cba6f7;
+    --warning: #f9e2af;
+    --caution: #f38ba8;
 }
 
 * {
@@ -202,6 +212,37 @@ article.page header time {
     max-width: 100%;
 }
 
+.content {
+    counter-reset: figure;
+}
+
+.content figure {
+    counter-increment: figure;
+    margin: 2rem 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: center;
+}
+
+.content figcaption {
+    max-width: 90%;
+    margin: 0.75rem auto 0;
+    color: var(--muted);
+    font-size: 0.9em;
+    text-align: left;
+}
+
+.content figcaption p {
+    margin: 0;
+}
+
+.content figcaption p::before {
+    content: "Figure " counter(figure) ". ";
+    font-weight: 600;
+    color: var(--fg);
+}
+
 blockquote {
     margin: 1.25rem 0;
     padding: 0.25rem 1rem;
@@ -216,12 +257,19 @@ blockquote p {
 /* Callouts (> [!NOTE] etc.) */
 
 .callout {
+    --callout: var(--accent);
     margin: 1.25rem 0;
     padding: 0.5rem 1rem;
-    border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--callout);
     border-radius: 4px;
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    background: color-mix(in srgb, var(--callout) 12%, transparent);
 }
+
+.callout-note { --callout: var(--note); }
+.callout-tip { --callout: var(--tip); }
+.callout-important { --callout: var(--important); }
+.callout-warning { --callout: var(--warning); }
+.callout-caution { --callout: var(--caution); }
 
 .callout p:first-child {
     margin-top: 0;
@@ -265,6 +313,11 @@ pre code {
 }
 
 /* Demo shortcode output */
+
+.demo-source summary {
+    cursor: pointer;
+    color: var(--muted);
+}
 
 .demo {
     margin: 1rem 0;
@@ -334,4 +387,176 @@ pre code {
 
 .social-links a:hover {
     text-decoration: underline;
+}
+
+/* GoAT diagrams (```goat code blocks) */
+
+.goat {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+}
+
+.goat svg {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* GoAT draws every character as its own <text> element, so selecting it highlights character by character */
+/* GoAT places characters on an 8px grid with font-size: 1em, and JetBrains Mono is 0.6em wide, so 8 / 0.6
+   lines them up */
+.goat svg {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13.333px;
+    user-select: none;
+}
+
+/* Diagram shortcode output (inline SVGs from assets/diagrams) */
+
+.diagram {
+    margin: 2rem 0;
+    overflow-x: auto;
+}
+
+.diagram-caption {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.85em;
+    text-align: center;
+}
+
+.diagram svg {
+    --shape: var(--muted);
+    display: block;
+    width: 100%;
+    min-width: 560px;
+    max-width: 720px;
+    height: auto;
+    margin: 0 auto;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px;
+    font-variant-ligatures: none;
+}
+
+.diagram .blue { --shape: var(--note); }
+.diagram .green { --shape: var(--tip); }
+.diagram .purple { --shape: var(--important); }
+.diagram .yellow { --shape: var(--warning); }
+.diagram .red { --shape: var(--caution); }
+
+.diagram text {
+    fill: var(--fg);
+    text-anchor: middle;
+}
+
+.diagram .start {
+    text-anchor: start;
+}
+
+.diagram .sign text {
+    fill: var(--shape);
+}
+
+.diagram .detail {
+    fill: color-mix(in srgb, var(--shape) 60%, var(--fg));
+    font-size: 12px;
+}
+
+.diagram .edge {
+    fill: none;
+    stroke: color-mix(in srgb, var(--muted) 60%, var(--bg));
+}
+
+.diagram .box {
+    fill: color-mix(in srgb, var(--shape) 12%, transparent);
+    stroke: color-mix(in srgb, var(--shape) 70%, transparent);
+}
+
+.diagram .grey .box {
+    fill: none;
+}
+
+.diagram .dashed {
+    stroke-dasharray: 4 3;
+}
+
+.diagram .solid {
+    fill: color-mix(in srgb, var(--shape) 20%, var(--bg));
+    stroke: color-mix(in srgb, var(--shape) 70%, var(--bg));
+}
+
+.diagram .link {
+    fill: none;
+    stroke: var(--shape);
+}
+
+.diagram .arrow {
+    fill: var(--shape);
+}
+
+.diagram .inner {
+    fill: var(--code-bg);
+    stroke: color-mix(in srgb, var(--shape) 45%, transparent);
+}
+
+.diagram .frame {
+    fill: none;
+    stroke: color-mix(in srgb, var(--muted) 60%, var(--bg));
+}
+
+.diagram .bar {
+    fill: var(--tag-bg);
+    stroke: color-mix(in srgb, var(--muted) 60%, var(--bg));
+}
+
+/* Print */
+
+@media print {
+    body,
+    body * {
+        transition: none !important;
+    }
+
+    .nav-links,
+    #theme-toggle,
+    .site-footer,
+    .demo,
+    .demo-source {
+        display: none;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .diagram {
+        overflow: visible;
+    }
+
+    .diagram svg {
+        min-width: 0;
+    }
+
+    pre,
+    .diagram,
+    .callout,
+    blockquote,
+    .content figure {
+        break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+
+    .content a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        color: var(--muted);
+        font-size: 0.8em;
+        overflow-wrap: anywhere;
+    }
 }

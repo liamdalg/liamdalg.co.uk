@@ -18,6 +18,11 @@ titleCaseStyle = "none"
 enableEmoji = true
 
 # set markup.highlight.noClasses=false to enable code highlight
+# Only Markdown files are content, so HTML files in a post folder (such as demos)
+# are treated as resources rather than pages
+[contentTypes]
+[contentTypes."text/markdown"]
+
 [markup]
 [markup.highlight]
 noClasses = false

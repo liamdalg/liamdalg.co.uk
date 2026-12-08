@@ -5,4 +5,14 @@
         localStorage.setItem("theme", next);
         document.documentElement.classList.toggle("dark", next === "dark");
     });
+
+    // Light text on a white page is unreadable, so always print the light theme
+    let wasDark = false;
+    window.addEventListener("beforeprint", () => {
+        wasDark = document.documentElement.classList.contains("dark");
+        document.documentElement.classList.remove("dark");
+    });
+    window.addEventListener("afterprint", () => {
+        document.documentElement.classList.toggle("dark", wasDark);
+    });
 })();
