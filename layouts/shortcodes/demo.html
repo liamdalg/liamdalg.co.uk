@@ -1,9 +1,9 @@
 {{ $content := .Inner }}
 {{ with .Get "src" }}
-{{ with resources.Get . }}
+{{ with $.Page.Resources.Get . }}
 {{ $content = .Content }}
 {{ else }}
-{{ errorf "demo: %q not found in assets" . }}
+{{ errorf "demo: %q not found in the post's folder" . }}
 {{ end }}
 {{ end }}
 {{ $source := highlight (trim $content "\n") "html" }}

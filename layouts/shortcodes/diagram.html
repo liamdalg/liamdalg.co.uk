@@ -1,6 +1,6 @@
 {{- $src := .Get "src" -}}
 <div class="diagram">
-{{ with resources.Get $src }}{{ .Content | safeHTML }}{{ else }}{{ errorf "diagram: %q not found in assets" $src }}{{ end }}
+{{ with .Page.Resources.Get $src }}{{ .Content | safeHTML }}{{ else }}{{ errorf "diagram: %q not found in the post's folder" $src }}{{ end }}
 {{- with .Get "caption" }}
 <p class="diagram-caption">{{ . | markdownify }}</p>
 {{- end }}
