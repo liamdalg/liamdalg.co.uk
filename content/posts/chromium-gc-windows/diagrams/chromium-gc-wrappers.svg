@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="384" viewBox="-0.5 -0.5 720 384" role="img" aria-label="V8's main world, which runs page scripts, contains a JavaScript HTMLHeadingElement, which is the DOM wrapper. It is linked to a separate C++ HTMLHeadingElement in Blink.">
+  <rect class="frame" x="180" y="2" width="360" height="202" rx="8"/>
+  <path class="bar" d="M180 34V10a8 8 0 0 1 8-8h344a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="180" y="244" width="360" height="136" rx="8"/>
+  <path class="bar" d="M180 348v24a8 8 0 0 0 8 8h344a8 8 0 0 0 8-8v-24z"/>
+  <text x="360" y="23">V8 (JavaScript)</text>
+  <text x="360" y="369">Blink (C++)</text>
+  <g class="blue">
+    <rect class="box" x="200" y="54" width="320" height="130" rx="8"/>
+    <text x="360" y="78">Main World</text>
+    <text class="detail" x="360" y="96">page scripts</text>
+    <rect class="inner" x="278" y="112" width="164" height="56" rx="8"/>
+    <text x="360" y="135">HTMLHeadingElement</text>
+    <text class="detail" x="360" y="155">DOM wrapper</text>
+    <path class="link" d="M360 176v88"/>
+    <path class="arrow" d="M360 168l-5 9h10zM360 272l-5-9h10z"/>
+  </g>
+  <g class="yellow">
+    <rect class="box" x="278" y="272" width="164" height="56" rx="8"/>
+    <text x="360" y="295">HTMLHeadingElement</text>
+    <text class="detail" x="360" y="315">&lt;h1&gt;</text>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="446" viewBox="-0.5 -0.5 860 446" style="max-width: 860px" role="img" aria-label="A page realm and an iframe realm side by side. The page realm has two h1 DOM wrappers, h1a and h1b, for two different h1 elements; window, HTMLElement, HTMLHeadingElement and the prototype of each wrapper are the same objects for both. Between the page realm and the iframe realm, each of these is a different object. Each wrapper is linked to its own C++ HTMLHeadingElement: two in the page's DOM and one in the iframe's DOM, each realm with its own Blink.">
+  <rect class="frame" x="10" y="2" width="520" height="296" rx="8"/>
+  <path class="bar" d="M10 34V10a8 8 0 0 1 8-8h504a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="590" y="2" width="260" height="296" rx="8"/>
+  <path class="bar" d="M590 34V10a8 8 0 0 1 8-8h244a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="10" y="318" width="520" height="124" rx="8"/>
+  <path class="bar" d="M10 410v24a8 8 0 0 0 8 8h504a8 8 0 0 0 8-8v-24z"/>
+  <rect class="frame" x="590" y="318" width="260" height="124" rx="8"/>
+  <path class="bar" d="M590 410v24a8 8 0 0 0 8 8h244a8 8 0 0 0 8-8v-24z"/>
+  <text x="270" y="23">Page realm</text>
+  <text x="720" y="23">iframe realm</text>
+  <text x="270" y="431">Blink (C++)</text>
+  <text x="720" y="431">Blink (C++)</text>
+  <g class="blue">
+    <rect class="inner" x="25" y="50" width="220" height="32" rx="6"/>
+    <rect class="inner" x="25" y="94" width="220" height="32" rx="6"/>
+    <rect class="inner" x="25" y="138" width="220" height="32" rx="6"/>
+    <rect class="inner" x="25" y="182" width="220" height="32" rx="6"/>
+    <rect class="inner" x="295" y="50" width="220" height="32" rx="6"/>
+    <rect class="inner" x="295" y="94" width="220" height="32" rx="6"/>
+    <rect class="inner" x="295" y="138" width="220" height="32" rx="6"/>
+    <rect class="inner" x="295" y="182" width="220" height="32" rx="6"/>
+    <rect class="inner" x="615" y="50" width="210" height="32" rx="6"/>
+    <rect class="inner" x="615" y="94" width="210" height="32" rx="6"/>
+    <rect class="inner" x="615" y="138" width="210" height="32" rx="6"/>
+    <rect class="inner" x="615" y="182" width="210" height="32" rx="6"/>
+    <text x="135" y="71">window</text>
+    <text x="135" y="115">HTMLElement</text>
+    <text x="135" y="159">HTMLHeadingElement</text>
+    <text x="135" y="203">Object.getPrototypeOf(h1a)</text>
+    <text x="405" y="71">window</text>
+    <text x="405" y="115">HTMLElement</text>
+    <text x="405" y="159">HTMLHeadingElement</text>
+    <text x="405" y="203">Object.getPrototypeOf(h1b)</text>
+    <text x="720" y="71">window</text>
+    <text x="720" y="115">HTMLElement</text>
+    <text x="720" y="159">HTMLHeadingElement</text>
+    <text x="720" y="203">Object.getPrototypeOf(h1)</text>
+    <rect class="inner" x="25" y="226" width="220" height="56" rx="8"/>
+    <rect class="inner" x="295" y="226" width="220" height="56" rx="8"/>
+    <rect class="inner" x="615" y="226" width="210" height="56" rx="8"/>
+    <text x="135" y="249">HTMLHeadingElement</text>
+    <text class="detail" x="135" y="269">DOM wrapper (h1a)</text>
+    <text x="405" y="249">HTMLHeadingElement</text>
+    <text class="detail" x="405" y="269">DOM wrapper (h1b)</text>
+    <text x="720" y="249">HTMLHeadingElement</text>
+    <text class="detail" x="720" y="269">DOM wrapper (h1)</text>
+    <path class="link" d="M135 290v40M405 290v40M720 290v40"/>
+    <path class="arrow" d="M135 282l-5 9h10zM135 338l-5-9h10zM405 282l-5 9h10zM405 338l-5-9h10zM720 282l-5 9h10zM720 338l-5-9h10z"/>
+  </g>
+  <g class="yellow">
+    <rect class="box" x="25" y="338" width="220" height="56" rx="8"/>
+    <rect class="box" x="295" y="338" width="220" height="56" rx="8"/>
+    <rect class="box" x="615" y="338" width="210" height="56" rx="8"/>
+    <text x="135" y="361">HTMLHeadingElement</text>
+    <text x="405" y="361">HTMLHeadingElement</text>
+    <text x="720" y="361">HTMLHeadingElement</text>
+    <text class="detail" x="135" y="381">&lt;h1&gt;</text>
+    <text class="detail" x="405" y="381">&lt;h1&gt;</text>
+    <text class="detail" x="720" y="381">&lt;h1&gt;</text>
+  </g>
+  <g class="green sign">
+    <text x="270" y="71">===</text>
+    <text x="270" y="115">===</text>
+    <text x="270" y="159">===</text>
+    <text x="270" y="203">===</text>
+  </g>
+  <g class="red sign">
+    <text x="560" y="71">!==</text>
+    <text x="560" y="115">!==</text>
+    <text x="560" y="159">!==</text>
+    <text x="560" y="203">!==</text>
+  </g>
+</svg>

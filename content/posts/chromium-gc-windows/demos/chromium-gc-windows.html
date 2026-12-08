@@ -1,0 +1,92 @@
+<p class="notice" id="no-gc" hidden>Re-launch Chrome with <code>--js-flags=--expose-gc</code> to use this demo
+properly. Without it, minor GCs are best-effort and there's no way to force a major GC.</p>
+<button id="start">Start</button>
+<div style="display: flex; align-items: center; gap: 0.5rem">
+  <div style="display: flex; flex-direction: column">
+    <button id="minor-gc">1. Minor GC</button>
+    <button id="major-gc">Major GC</button>
+  </div>
+  <div style="display: flex; flex-direction: column">
+    <button id="lookup-page">2. Look up from page</button>
+    <button id="lookup-iframe">2. Look up from iframe</button>
+  </div>
+</div>
+
+<p>Page clicks: <span id="clicks">0</span></p>
+<p id="status"></p>
+
+<iframe id="demo-iframe" srcdoc='<link rel="stylesheet" href="/css/main.css"><body style="padding: 0 1rem">'></iframe>
+
+<script type="module">
+  const iframe = document.querySelector('#demo-iframe');
+  const status = document.querySelector('#status');
+
+  if (typeof gc === 'undefined') {
+    document.querySelector('#no-gc').hidden = false;
+    document.querySelector('#major-gc').hidden = true;
+  }
+
+  // a regular function so `this` is the button, and nothing captures it, otherwise it can't move
+  const onClick = function () {
+    // comparing prototypes doesn't allocate, so a GC is less likely while we're holding the button
+    const doc = Object.getPrototypeOf(this) === HTMLButtonElement.prototype ? document : iframe.contentDocument;
+    const clicks = doc.querySelector('#clicks');
+    clicks.textContent = Number(clicks.textContent) + 1;
+  };
+
+  // keep a handle to the container so it always stays in the page's window, which lets us reach the button
+  // from the page's side
+  let container;
+
+  // the button is only created on Start, as Chrome runs a major GC by itself shortly after the page loads, which
+  // would leave it stuck before anyone gets to click
+  const start = () => {
+    iframe.contentDocument.documentElement.className = document.documentElement.className;
+    iframe.contentDocument.body.innerHTML = '<p>Iframe clicks: <span id="clicks">0</span></p>';
+    document.querySelector('#clicks').textContent = 0;
+    status.textContent = '';
+
+    // create the button inside a function so we lose the handle to it
+    const create = () => {
+      const button = document.createElement('button');
+      button.innerText = 'Click me';
+      button.addEventListener('click', onClick);
+
+      container = document.createElement('div');
+      container.appendChild(button);
+      iframe.contentDocument.body.appendChild(container);
+    };
+    create();
+  };
+
+  // a minor GC can drop the button's JS object, as long as nothing is holding onto it
+  const minorGC = () => {
+    if (typeof gc !== 'undefined') {
+      gc({ type: 'minor' });
+    } else {
+      // otherwise, allocate lots of short-lived objects and hope a GC runs
+      let junk = [];
+      for (let i = 0; i < 1_000_000; i++) {
+        junk.push({ i });
+        if (junk.length > 10_000) junk = [];
+      }
+    }
+
+    status.textContent = 'Minor GC ran';
+  };
+
+  // if the button's JS object was dropped, looking it up creates a new one in the window we looked it up from
+  const lookup = (name, find) => {
+    find();
+    status.textContent = `Looked up from ${name}`;
+  };
+
+  document.querySelector('#start').addEventListener('click', start);
+  document.querySelector('#minor-gc').addEventListener('click', minorGC);
+  document.querySelector('#lookup-page').addEventListener('click', () => lookup('page', () => container?.firstChild));
+  document.querySelector('#lookup-iframe').addEventListener('click', () => lookup('iframe', () => iframe.contentDocument.querySelector('button')));
+  document.querySelector('#major-gc').addEventListener('click', () => {
+    gc({ type: 'major' });
+    status.textContent = 'Major GC ran, the button is now stuck';
+  });
+</script>

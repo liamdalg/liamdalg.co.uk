@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="310" viewBox="-0.5 -0.5 720 310" role="img" aria-label="V8's heap is split into a young generation, made up of a nursery and an intermediate space, and an old generation. An object which survives a minor GC moves from the nursery to the intermediate space, and an object which survives another minor GC moves from the intermediate space to the old generation. A different object, which survives a major GC while in the nursery, moves straight from the nursery to the old generation.">
+  <rect class="frame" x="10" y="2" width="450" height="304" rx="8"/>
+  <path class="bar" d="M10 34V10a8 8 0 0 1 8-8h434a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="480" y="2" width="230" height="304" rx="8"/>
+  <path class="bar" d="M480 34V10a8 8 0 0 1 8-8h214a8 8 0 0 1 8 8v24z"/>
+  <text x="235" y="23">Young Generation</text>
+  <text x="595" y="23">Old Generation</text>
+  <text class="detail" x="120" y="64">Nursery</text>
+  <text class="detail" x="350" y="64">Intermediate</text>
+  <g class="blue">
+    <rect class="box" x="60" y="76" width="120" height="170" rx="6"/>
+    <rect class="box" x="290" y="76" width="120" height="170" rx="6"/>
+    <rect class="box" x="560" y="76" width="120" height="170" rx="6"/>
+  </g>
+  <g class="green">
+    <rect class="solid" x="60" y="134" width="120" height="14"/>
+    <path class="solid" d="M290 90V82a6 6 0 0 1 6-6h108a6 6 0 0 1 6 6v8z"/>
+    <path class="solid" d="M560 90V82a6 6 0 0 1 6-6h108a6 6 0 0 1 6 6v8z"/>
+  </g>
+  <path class="edge dashed" d="M182 141L282.1 87.3M412 83H551"/>
+  <path class="arrow" d="M290 83L284.4 91.7L279.7 82.9zM560 83l-9-5v10z"/>
+  <text class="detail" x="226" y="98">minor GC</text>
+  <text class="detail" x="520" y="70">minor GC</text>
+  <g class="purple">
+    <rect class="solid" x="60" y="196" width="120" height="14"/>
+    <rect class="solid" x="560" y="90" width="120" height="14"/>
+  </g>
+  <path class="edge dashed" d="M60 203H43a8 8 0 0 0-8 8V278a8 8 0 0 0 8 8H687a8 8 0 0 0 8-8V103a6 6 0 0 0-6-6"/>
+  <path class="arrow" d="M680 97l9-5v10z"/>
+  <text class="detail" x="520" y="279">major GC</text>
+</svg>

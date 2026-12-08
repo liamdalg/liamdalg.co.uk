@@ -1,0 +1,72 @@
+<p class="notice" id="instanceof-no-gc" hidden>For more reliable results, re-launch Chrome with
+  <code>--js-flags=--expose-gc</code>.
+  Without it, the demo has to allocate memory and hope a GC runs.
+</p>
+<button id="instanceof-run-gc">Run with GC</button>
+<button id="instanceof-run-no-gc">Run without GC</button>
+
+<iframe id="instanceof-iframe"
+  srcdoc='<link rel="stylesheet" href="/css/main.css"><body style="padding: 0 1rem">'></iframe>
+
+<script type="module">
+  if (typeof gc === 'undefined') {
+    document.querySelector('#instanceof-no-gc').hidden = false;
+  }
+
+  // each run creates a fresh h1, so an earlier run can't affect the next one
+  const run = async (withGC) => {
+    const iframe = document.querySelector('#instanceof-iframe');
+
+    // clear the demo and match the site's theme
+    iframe.contentDocument.body.replaceChildren();
+    iframe.contentDocument.documentElement.className = document.documentElement.className;
+
+    // create the element inside a function so we lose the handle to it
+    const create = () => {
+      const h1 = document.createElement('h1');
+      h1.innerText = 'Appending some demo text...';
+      iframe.contentDocument.body.appendChild(h1);
+    };
+
+    // WeakRefs don't prevent the target from being GC'd, so if ref disappears we know the GC ran
+    const ref = new WeakRef({});
+    create();
+
+    // MDN's suggested check for nodes from another window: use the window of the node's own document
+    const check = () => {
+      const h1 = iframe.contentDocument.querySelector('h1');
+      return h1 instanceof h1.ownerDocument.defaultView.HTMLElement;
+    };
+    const appendMessage = (msg) => {
+      const h3 = document.createElement('h3');
+      h3.innerText = msg;
+      iframe.contentDocument.body.appendChild(h3);
+    };
+
+    appendMessage(`h1 instanceof h1.ownerDocument.defaultView.HTMLElement === ${check()}`);
+
+    // a new WeakRef's target can't be collected until the next task, so await a dummy timeout
+    await new Promise((resolve) => setTimeout(resolve));
+
+    if (!withGC) {
+      appendMessage('Skipped GC');
+    } else if (typeof gc !== 'undefined') {
+      // if running with GC on, just run it!
+      gc({ type: 'minor' });
+      appendMessage('Executed GC');
+    } else {
+      // otherwise, allocate lots of short-lived objects and hope a GC runs
+      let junk = [];
+      for (let i = 0; i < 1_000_000; i++) {
+        junk.push({ i });
+        if (junk.length > 10_000) junk = [];
+      }
+    }
+
+    appendMessage(`GC ran: ${ref.deref() === undefined}`);
+    appendMessage(`h1 instanceof h1.ownerDocument.defaultView.HTMLElement === ${check()}`);
+  };
+
+  document.querySelector('#instanceof-run-gc').addEventListener('click', () => run(true));
+  document.querySelector('#instanceof-run-no-gc').addEventListener('click', () => run(false));
+</script>

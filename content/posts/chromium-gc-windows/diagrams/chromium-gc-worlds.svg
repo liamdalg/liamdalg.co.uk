@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="386" viewBox="-0.5 -0.5 720 386" role="img" aria-label="A page containing a same-site iframe and a cross-site iframe. A main world and an isolated world each span both the page and the same-site iframe, with a separate realm in each. The cross-site iframe has its own main world and isolated world, with one realm in each.">
+  <rect class="frame" x="10" y="2" width="700" height="380" rx="8"/>
+  <path class="bar" d="M10 34V10a8 8 0 0 1 8-8h684a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="226" y="54" width="212" height="308" rx="8"/>
+  <path class="bar" d="M226 86V62a8 8 0 0 1 8-8h196a8 8 0 0 1 8 8v24z"/>
+  <rect class="frame" x="462" y="54" width="228" height="308" rx="8"/>
+  <path class="bar" d="M462 86V62a8 8 0 0 1 8-8h212a8 8 0 0 1 8 8v24z"/>
+  <text x="360" y="23">Page</text>
+  <text x="332" y="75">Same-site iframe</text>
+  <text x="576" y="75">Cross-site iframe</text>
+  <g class="blue">
+    <rect class="box" x="30" y="102" width="392" height="114" rx="8"/>
+    <rect class="box" x="478" y="102" width="196" height="114" rx="8"/>
+    <text class="detail start" x="46" y="126">Main World</text>
+    <text class="detail start" x="494" y="126">Main World</text>
+    <rect class="inner" x="46" y="140" width="164" height="60" rx="6"/>
+    <rect class="inner" x="242" y="140" width="164" height="60" rx="6"/>
+    <rect class="inner" x="494" y="140" width="164" height="60" rx="6"/>
+    <text x="128" y="175">Realm</text>
+    <text x="324" y="175">Realm</text>
+    <text x="576" y="175">Realm</text>
+  </g>
+  <g class="purple">
+    <rect class="box" x="30" y="232" width="392" height="114" rx="8"/>
+    <rect class="box" x="478" y="232" width="196" height="114" rx="8"/>
+    <text class="detail start" x="46" y="256">Isolated World</text>
+    <text class="detail start" x="494" y="256">Isolated World</text>
+    <rect class="inner" x="46" y="270" width="164" height="60" rx="6"/>
+    <rect class="inner" x="242" y="270" width="164" height="60" rx="6"/>
+    <rect class="inner" x="494" y="270" width="164" height="60" rx="6"/>
+    <text x="128" y="305">Realm</text>
+    <text x="324" y="305">Realm</text>
+    <text x="576" y="305">Realm</text>
+  </g>
+</svg>

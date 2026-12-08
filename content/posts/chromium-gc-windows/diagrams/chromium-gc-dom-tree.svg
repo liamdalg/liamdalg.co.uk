@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="262" viewBox="-0.5 -0.5 720 262" role="img" aria-label="DOM tree. The root HTMLDivElement has five children, in order: a whitespace Text node, an HTMLHeadingElement, a whitespace Text node, an HTMLParagraphElement and a whitespace Text node. The heading has a Text child, Hello World. The paragraph has a Text child, Bottom Text.">
+  <path class="edge" d="M360 58v46M360 81H60a8 8 0 0 0-8 8v15M360 81h300a8 8 0 0 1 8 8v15M198 81a8 8 0 0 1 8 8v15M522 81a8 8 0 0 0-8 8v15M206 160v42M514 160v42"/>
+  <g class="blue">
+    <rect class="box" x="272" y="2" width="176" height="56" rx="8"/>
+    <rect class="box" x="118" y="104" width="176" height="56" rx="8"/>
+    <rect class="box" x="426" y="104" width="176" height="56" rx="8"/>
+    <text x="360" y="25">HTMLDivElement</text>
+    <text x="206" y="127">HTMLHeadingElement</text>
+    <text x="514" y="127">HTMLParagraphElement</text>
+    <text class="detail" x="360" y="45">&lt;div&gt;</text>
+    <text class="detail" x="206" y="147">&lt;h1&gt;</text>
+    <text class="detail" x="514" y="147">&lt;p&gt;</text>
+  </g>
+  <g class="green">
+    <rect class="box" x="136" y="202" width="140" height="56" rx="8"/>
+    <rect class="box" x="444" y="202" width="140" height="56" rx="8"/>
+    <text x="206" y="225">Text</text>
+    <text x="514" y="225">Text</text>
+    <text class="detail" x="206" y="245">"Hello World"</text>
+    <text class="detail" x="514" y="245">"Bottom Text"</text>
+  </g>
+  <g class="grey">
+    <rect class="box dashed" x="10" y="104" width="84" height="56" rx="8"/>
+    <rect class="box dashed" x="318" y="104" width="84" height="56" rx="8"/>
+    <rect class="box dashed" x="626" y="104" width="84" height="56" rx="8"/>
+    <text x="52" y="127">Text</text>
+    <text x="360" y="127">Text</text>
+    <text x="668" y="127">Text</text>
+    <text class="detail" x="52" y="147">"\n&#160;&#160;"</text>
+    <text class="detail" x="360" y="147">"\n&#160;&#160;"</text>
+    <text class="detail" x="668" y="147">"\n"</text>
+  </g>
+</svg>
