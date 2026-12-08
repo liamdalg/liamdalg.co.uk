@@ -1,4 +1,20 @@
-{{ highlight (trim .Inner "\n") "html" }}
+{{ $content := .Inner }}
+{{ with .Get "src" }}
+{{ with resources.Get . }}
+{{ $content = .Content }}
+{{ else }}
+{{ errorf "demo: %q not found in assets" . }}
+{{ end }}
+{{ end }}
+{{ $source := highlight (trim $content "\n") "html" }}
+{{ if .Get "collapse" }}
+<details class="demo-source">
+<summary>Source</summary>
+{{ $source }}
+</details>
+{{ else }}
+{{ $source }}
+{{ end }}
 <div class="demo">
-{{ .Inner }}
+{{ $content | safeHTML }}
 </div>
